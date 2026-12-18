@@ -2,7 +2,7 @@
 
 Nieoficjalna mapa pojazdów ZTM Poznań
 
-![Śledzenie pojazdu na mapie](frontend/public/screenshots/tracking_desktop.png)
+![Śledzenie pojazdu na mapie](.github/img/screenshots/tracking_desktop.png)
 
 > [!NOTE]
 > English README and documentation are not yet available. \
@@ -22,29 +22,29 @@ Wyświetlane są dane dotyczące pojazdów kursujących na terenie Poznania (tra
 
 ### Urządzenie desktopowe
 
-![Główny widok aplikacji](frontend/public/screenshots/main_desktop.png)
+![Główny widok aplikacji](.github/img/screenshots/main_desktop.png)
 
 Główny widok aplikacji
 
-![Główny widok aplikacji (alternatywny styl mapy)](frontend/public/screenshots/main_alt_desktop.png)
+![Główny widok aplikacji (alternatywny styl mapy)](.github/img/screenshots/main_alt_desktop.png)
 
 Główny widok aplikacji (alternatywny styl mapy)
 
-![Śledzenie pojazdu na mapie](frontend/public/screenshots/tracking_desktop.png)
+![Śledzenie pojazdu na mapie](.github/img/screenshots/tracking_desktop.png)
 
 Śledzenie pojazdu na mapie
 
 ### Urządzenie mobilne
 
-![Główny widok aplikacji](frontend/public/screenshots/main_mobile.png)
+![Główny widok aplikacji](.github/img/screenshots/main_mobile.png)
 
 Główny widok aplikacji
 
-![Główny widok aplikacji (alternatywny styl mapy)](frontend/public/screenshots/main_alt_mobile.png)
+![Główny widok aplikacji (alternatywny styl mapy)](.github/img/screenshots/main_alt_mobile.png)
 
 Główny widok aplikacji (alternatywny styl mapy)
 
-![Śledzenie pojazdu na mapie](frontend/public/screenshots/tracking_mobile.png)
+![Śledzenie pojazdu na mapie](.github/img/screenshots/tracking_mobile.png)
 
 Śledzenie pojazdu na mapie
 
