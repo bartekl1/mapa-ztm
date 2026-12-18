@@ -1,12 +1,15 @@
 from bs4 import BeautifulSoup
 import requests
 
+from zoneinfo import ZoneInfo
 import datetime
 import os
 
 from .gtfs_schedule import Feed
 from ..utils import get_request_headers
-from ..consts import GTFS_SCHEDULE_FILES_LIST_URL, GTFS_SCHEDULE_FEED_URL, CACHE_DIRECTORY
+from ..consts import GTFS_SCHEDULE_FILES_LIST_URL, GTFS_SCHEDULE_FEED_URL, CACHE_DIRECTORY, TIMEZONE
+
+TZ = ZoneInfo(TIMEZONE)
 
 def fetch_gtfs_schedule_files_list() -> list[str]:
     try:
@@ -20,11 +23,11 @@ def fetch_gtfs_schedule_files_list() -> list[str]:
 
 def get_current_gtfs_schedule_filename(file_list: list[str]) -> str:
     sorted_file_list = sorted(file_list, reverse=True)
-    today = datetime.date.today()
+    today = datetime.datetime.now(TZ).date()
     for filename in file_list:
         try:
-            start_date = datetime.datetime.strptime(os.path.splitext(filename)[0].split("_")[0], "%Y%m%d").date()
-            end_date = datetime.datetime.strptime(os.path.splitext(filename)[0].split("_")[1], "%Y%m%d").date()
+            start_date = datetime.datetime.strptime(os.path.splitext(filename)[0].split("_")[0], "%Y%m%d").replace(tzinfo=TZ).date()
+            end_date = datetime.datetime.strptime(os.path.splitext(filename)[0].split("_")[1], "%Y%m%d").replace(tzinfo=TZ).date()
             if start_date <= today <= end_date:
                 return filename
         except Exception:
