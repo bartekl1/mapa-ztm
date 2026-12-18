@@ -2,7 +2,7 @@ import { Drawer, CloseButton, Portal } from "@chakra-ui/react";
 import { useState, useEffect } from "react";
 
 function DrawerResizer({ setSize, placement }) {
-    const width = "5px";
+    const width = 10;
 
     const pointerDownCallback = () => {
         document.body.style.userSelect = "none";
@@ -25,10 +25,10 @@ function DrawerResizer({ setSize, placement }) {
         <div style={{
                 backgroundColor: "transparent",
                 position: "absolute",
-                left: placement === "end" ? "-1px" : "0",
-                top: placement === "end" ? "0" : "-1px",
-                width: placement === "end" ? width : "100%",
-                height: placement === "end" ? "100%" : width,
+                left: placement === "end" ? `${-width/2}px` : "0",
+                top: placement === "end" ? "0" : `${-width/2}px`,
+                width: placement === "end" ? `${width}px` : "100%",
+                height: placement === "end" ? "100%" : `${width}px`,
                 cursor: placement === "end" ? "ew-resize": "ns-resize",
                 touchAction: "none",
             }} onPointerDown={pointerDownCallback}>
