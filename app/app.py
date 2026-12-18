@@ -1,10 +1,12 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
+from apscheduler.events import EVENT_JOB_ERROR
 
 from contextlib import asynccontextmanager
 from zoneinfo import ZoneInfo
 from json import JSONDecodeError
+import datetime
 import asyncio
 
 from modules.websocket import ConnectionManager, websocket_broadcast_task
@@ -17,9 +19,28 @@ TZ = ZoneInfo(TIMEZONE)
 manager = ConnectionManager()
 scheduler = AsyncIOScheduler(timezone=TZ)
 
+def reschedule_download():
+    scheduler.add_job(
+        download_gtfs_cache,
+        trigger="date",
+        run_date=datetime.datetime.now() + datetime.timedelta(minutes=5),
+        id="gtfs_update_retry",
+        replace_existing=True,
+    )
+
+def listener(event):
+    if event.job_id == "gtfs_update" or event.job_id == "gtfs_update_retry":
+        reschedule_download()
+
+scheduler.add_listener(listener, EVENT_JOB_ERROR)
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    download_gtfs_cache()
+    try:
+        download_gtfs_cache()
+    except Exception:
+        reschedule_download()
+
     scheduler.add_job(
         download_gtfs_cache,
         trigger=CronTrigger(

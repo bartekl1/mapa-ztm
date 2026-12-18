@@ -12,14 +12,11 @@ from ..consts import GTFS_SCHEDULE_FILES_LIST_URL, GTFS_SCHEDULE_FEED_URL, CACHE
 TZ = ZoneInfo(TIMEZONE)
 
 def fetch_gtfs_schedule_files_list() -> list[str]:
-    try:
-        response = requests.get(GTFS_SCHEDULE_FILES_LIST_URL, headers=get_request_headers())
-        parser = BeautifulSoup(response.content, "html.parser")
-        rows = parser.find_all("table")[1].find("tbody").find_all("tr")
-        filenames = [row.find_all("td")[0].get_text(strip=True) for row in rows]
-        return filenames
-    except Exception:
-        return []
+    response = requests.get(GTFS_SCHEDULE_FILES_LIST_URL, headers=get_request_headers())
+    parser = BeautifulSoup(response.content, "html.parser")
+    rows = parser.find_all("table")[1].find("tbody").find_all("tr")
+    filenames = [row.find_all("td")[0].get_text(strip=True) for row in rows]
+    return filenames
 
 def get_current_gtfs_schedule_filename(file_list: list[str]) -> str:
     sorted_file_list = sorted(file_list, reverse=True)
