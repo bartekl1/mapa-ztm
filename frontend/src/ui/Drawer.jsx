@@ -36,7 +36,7 @@ function DrawerResizer({ setSize, placement }) {
     );
 }
 
-export default function MapDrawer({ children, open, setOpen, title }) {
+export default function MapDrawer({ children, open, setOpen, title, size, setSize }) {
     const [placement, setPlacement] = useState("end");
 
     useEffect(() => {
@@ -51,8 +51,6 @@ export default function MapDrawer({ children, open, setOpen, title }) {
             removeEventListener("resize", callback);
         };
     }, []);
-
-    const [size, setSize] = useState("400px");
 
     return (
         <Drawer.Root open={open} onOpenChange={(e) => setOpen(e.open)} closeOnInteractOutside={false} modal={false} placement={placement}>

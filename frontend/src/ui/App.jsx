@@ -39,6 +39,7 @@ function App({ storage }) {
     const [settingsDialogOpen, setSettingsDialogOpen] = useState(false);
     const [appReady, setAppReady] = useState(false);
     const [loadingError, setLoadingError] = useState();
+    const [drawerSize, setDrawerSize] = useState("400px");
 
     useEffect(() => {
         storage.addChangeListener("selectedVehicle", (e) => {
@@ -77,7 +78,7 @@ function App({ storage }) {
             <AppProvider>
                 {!appReady && <LoadingScreen error={loadingError} />}
                 {selectedVehicle !== null && selectedVehicle !== undefined &&
-                    <Drawer open={true} setOpen={(open) => { if (!open) setSelectedVehicle(null); }} title={`${trip?.route_id ?? ""} - ${trip?.trip_headsign ?? ""}`}>
+                    <Drawer open={true} setOpen={(open) => { if (!open) setSelectedVehicle(null); }} title={`${trip?.route_id ?? ""} - ${trip?.trip_headsign ?? ""}`} size={drawerSize} setSize={setDrawerSize}>
                         <Tabs.Root defaultValue="stops">
                             <Tabs.List>
                                 <Tabs.Trigger value="stops">
