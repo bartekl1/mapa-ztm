@@ -13,21 +13,9 @@ import { watchThemeChange } from "./utils/theme.js";
 
 function main() {
     let storage = new Storage();
-    storage.createValue("vehicles");
-    storage.createValue("selectedVehicle");
-    storage.createValue("selectedVehicleData-vehicle");
-    storage.createValue("selectedVehicleData-trip");
-    storage.createValue("currentStopSequence");
-    storage.createValue("highlightedStop");
-    storage.createValue("settingsOpen");
-    storage.createValue("setStartPosFromMap");
 
-    storage.createValue("appReady");
     storage.setValue("appReady", false);
-    storage.createValue("loadingError");
-    storage.createValue("receivedWelcomeMessage");
     storage.setValue("receivedWelcomeMessage", false);
-    storage.createValue("receivedVehiclePositions");
     storage.setValue("receivedVehiclePositions", false);
 
     if (!window.navigator.onLine) {
