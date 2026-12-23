@@ -104,12 +104,13 @@ export function FrameTripOtherTickets() {
 }
 
 export function FrameStop({ sequence, name, code, zone, time, pickupType, dropOffType, currentSequence, setHighlightedStop }) {
+    const stopTime = `${String(parseInt(time.split(":")[0]) % 24).padStart(2, "0")}:${time.split(":")[1]}`;
     return <StopFrame
                 sequence={sequence}
                 name={name}
                 code={code}
                 zone={zone}
-                time={time ? time.split(":").slice(0, 2).join(":") : ""}
+                time={stopTime}
                 requestStop={pickupType === 3 && dropOffType === 3}
                 sequenceType={{"-1": "past", "0": "current", "1": "next"}[String(Math.sign(sequence-currentSequence))]}
                 setHighlightedStop={setHighlightedStop}
