@@ -7,6 +7,7 @@ import "./variables.css";
 import App from "./ui/App.jsx";
 import Map from "./map/map.js";
 import Storage from "./utils/storage.js";
+import ConnectionManager from "./utils/websocket.js";
 import appInfo from "./appInfo";
 import { watchThemeChange } from "./utils/theme.js";
 
@@ -43,44 +44,42 @@ function main() {
         if (!storage.getValue("receivedVehiclePositions")) storage.setValue("loadingError", "vehicles");
     }, 90_000);
 
-    const socket = new WebSocket("/ws");
-    socket.addEventListener("open", (event) => {
-        setInterval(() => {
-            socket.send(JSON.stringify({"msg": "ping"}));
-        }, 10_000);
-    });
-    socket.addEventListener("error", (event) => {
+    const socket = new ConnectionManager();
+    socket.addErrorListener((event) => {
         if (!storage.getValue("receivedWelcomeMessage")) storage.setValue("loadingError", "connection");
     });
-    socket.addEventListener("message", (event) => {
-        const data = JSON.parse(event.data);
-        if (data.msg === "welcome") {
-            storage.setValue("receivedWelcomeMessage", true);
-            if (data.version !== appInfo.version) {
-                if (sessionStorage.getItem("updateTargetVersion") !== data.version) {
-                    console.log("updating")
-                    sessionStorage.setItem("updateTargetVersion", data.version);
-                    window.location.reload(true);
-                } else {
-                    console.error("Update failed");
-                }
-            }
-            if (sessionStorage.getItem("updateTargetVersion") === appInfo.version) {
-                console.log("updated")
-                sessionStorage.removeItem("updateTargetVersion");
+    socket.addMessageListener("welcome", (data) => {
+        storage.setValue("receivedWelcomeMessage", true);
+        if (data.version !== appInfo.version) {
+            if (sessionStorage.getItem("updateTargetVersion") !== data.version) {
+                console.log("updating")
+                sessionStorage.setItem("updateTargetVersion", data.version);
+                window.location.reload(true);
+            } else {
+                console.error("Update failed");
             }
         }
-        if (data.msg === "vehicles") {
-            storage.setValue("receivedVehiclePositions", true);
-            storage.setValue("vehicles", data.vehicles);
-            if (!storage.getValue("appReady")) storage.setValue("appReady", true);
+        if (sessionStorage.getItem("updateTargetVersion") === appInfo.version) {
+            console.log("updated")
+            sessionStorage.removeItem("updateTargetVersion");
         }
-        if (data.msg === "trip" || data.msg === "vehicle") {
-            const entityType = data.msg;
-            if (storage.getValue("selectedVehicle")[entityType] === data[entityType + "_id"]) {
-                storage.setValue("selectedVehicleData-" + entityType, data[entityType])
-            }
+    });
+    socket.addMessageListener("vehicles", (data) => {
+        storage.setValue("receivedVehiclePositions", true);
+        storage.setValue("vehicles", data.vehicles);
+        if (!storage.getValue("appReady")) storage.setValue("appReady", true);
+    });
+    socket.addMessageListener(["trip", "vehicle"], (data) => {
+        const entityType = data.msg;
+        if (storage.getValue("selectedVehicle")[entityType] === data[entityType + "_id"]) {
+            storage.setValue("selectedVehicleData-" + entityType, data[entityType])
         }
+    });
+    socket.addEventListener("disconnected", (e) => { 
+        console.log("Websocket disconnected")
+    });
+    socket.addEventListener("reconnected", (e) => {
+        console.log("Websocket reconnected")
     });
 
     watchThemeChange((e) => {
@@ -94,8 +93,8 @@ function main() {
         storage.setValue("selectedVehicleData-trip", null);
         storage.setValue("selectedVehicleData-vehicle", null);
         if (e.newValue !== null && e.newValue !== undefined) {
-            socket.send(JSON.stringify({msg: "trip", trip_id: e.newValue.trip}));
-            socket.send(JSON.stringify({msg: "vehicle", vehicle_id: e.newValue.vehicle}));
+            socket.send({msg: "trip", trip_id: e.newValue.trip});
+            socket.send({msg: "vehicle", vehicle_id: e.newValue.vehicle});
         }
     });
 
