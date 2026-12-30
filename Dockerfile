@@ -1,7 +1,6 @@
 ARG BASE_PYTHON_IMAGE=python:3.14-slim
 ARG BASE_NODE_IMAGE=node:26
 
-
 FROM ${BASE_PYTHON_IMAGE} AS requirements
 
 RUN pip install --no-cache-dir --upgrade poetry
@@ -14,7 +13,6 @@ COPY poetry.lock .
 
 RUN poetry install
 RUN poetry export --format requirements.txt --output requirements.txt
-
 
 FROM ${BASE_NODE_IMAGE} AS frontend
 
@@ -30,7 +28,6 @@ COPY .git ../.git
 COPY frontend .
 
 RUN npm run build
-
 
 FROM ${BASE_PYTHON_IMAGE} AS app
 
