@@ -29,6 +29,7 @@ import {
     FrameStop
 } from "./VehicleTripFeatures";
 import { getRouteType } from "../utils/gtfs";
+import { Toaster } from "./Toaster";
 
 function App({ storage }) {
     const [selectedVehicle, setSelectedVehicle] = useState();
@@ -76,6 +77,7 @@ function App({ storage }) {
     return <>
         <div>
             <AppProvider>
+                <Toaster />
                 {!appReady && <LoadingScreen error={loadingError} />}
                 {selectedVehicle !== null && selectedVehicle !== undefined &&
                     <Drawer open={true} setOpen={(open) => { if (!open) setSelectedVehicle(null); }} title={`${trip?.route_id ?? ""} - ${trip?.trip_headsign ?? ""}`} size={drawerSize} setSize={setDrawerSize}>

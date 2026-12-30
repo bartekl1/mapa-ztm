@@ -10,6 +10,7 @@ import Storage from "./utils/storage.js";
 import ConnectionManager from "./utils/websocket.js";
 import appInfo from "./appInfo";
 import { watchThemeChange } from "./utils/theme.js";
+import { toaster } from "./ui/Toaster.jsx";
 
 function main() {
     let storage = new Storage();
@@ -64,10 +65,20 @@ function main() {
         }
     });
     socket.addEventListener("disconnected", (e) => { 
-        console.log("Websocket disconnected")
+        const toastID = toaster.create({
+            description: "Rozłączono. Łączenie ponownie...",
+            type: "error",
+            duration: Infinity,
+        });
+        storage.setValue("disconnectedToastID", toastID);
     });
     socket.addEventListener("reconnected", (e) => {
-        console.log("Websocket reconnected")
+        toaster.create({
+            description: "Połączono ponownie",
+            type: "success",
+            duration: 2000,
+        });
+        toaster.dismiss(storage.getValue("disconnectedToastID"));
     });
 
     watchThemeChange((e) => {
