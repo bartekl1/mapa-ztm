@@ -20,6 +20,7 @@ export default defineConfig({
                     /^\/favicon.ico$/,
                     /^\/icon.svg$/,
                 ],
+                maximumFileSizeToCacheInBytes: 2500000,
             },
             includeAssets: ["/favicon.ico"],
             manifest: pwaManifest,
