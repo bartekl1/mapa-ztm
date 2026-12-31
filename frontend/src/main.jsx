@@ -49,8 +49,12 @@ function main() {
             }
         }
         if (sessionStorage.getItem("updateTargetVersion") === appInfo.version) {
-            console.log("updated")
             sessionStorage.removeItem("updateTargetVersion");
+            toaster.create({
+                description: "Zaktualizowano aplikację",
+                type: "success",
+                duration: 2000,
+            });
         }
     });
     socket.addMessageListener("vehicles", (data) => {
