@@ -67,6 +67,10 @@ function main() {
         if (storage.getValue("selectedVehicle")[entityType] === data[entityType + "_id"]) {
             storage.setValue("selectedVehicleData-" + entityType, data[entityType])
         }
+        if (entityType === "trip") {
+            if (data.trip === null) storage.setValue("selectedVehicleData-trip-status", "error");
+            else storage.setValue("selectedVehicleData-trip-status", "ready");
+        }
     });
     socket.addEventListener("disconnected", (e) => { 
         const toastID = toaster.create({
@@ -93,6 +97,7 @@ function main() {
     let map = new Map("map", storage);
 
     storage.addChangeListener("selectedVehicle", (e) => {
+        storage.setValue("selectedVehicleData-trip-status", "loading");
         storage.setValue("selectedVehicleData-trip", null);
         storage.setValue("selectedVehicleData-vehicle", null);
         if (e.newValue !== null && e.newValue !== undefined) {
